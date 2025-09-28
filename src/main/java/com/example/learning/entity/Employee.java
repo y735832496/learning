@@ -1,5 +1,6 @@
 package com.example.learning.entity;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -9,53 +10,62 @@ import java.time.LocalDateTime;
  * 这个类用来表示一个员工的所有信息
  * 比如：姓名、工资、生日等
  */
+@Schema(description = "员工信息实体")
 public class Employee {
     /**
      * 员工ID
      * 这是员工的唯一标识，就像身份证号一样
      */
+    @Schema(description = "员工ID", example = "1001")
     private Integer userId;
 
     /**
      * 员工的名字
      * 比如：张三中的"三"
      */
+    @Schema(description = "员工名字", example = "三")
     private String firstName;
 
     /**
      * 员工的姓氏
      * 比如：张三中的"张"
      */
+    @Schema(description = "员工姓氏", example = "张")
     private String lastName;
 
     /**
      * 员工的工资
      * 使用BigDecimal类型可以精确计算金额，避免浮点数计算误差
      */
+    @Schema(description = "员工工资", example = "8000.00")
     private BigDecimal salary;
 
     /**
      * 工资的货币单位
      * 比如：CNY（人民币）、USD（美元）等
      */
+    @Schema(description = "货币单位", example = "CNY", allowableValues = {"CNY", "USD", "EUR"})
     private String currency;
 
     /**
      * 员工的生日
      * 使用LocalDate类型表示日期，不包含具体时间
      */
+    @Schema(description = "员工生日", example = "1990-01-01")
     private LocalDate birthdate;
 
     /**
      * 员工是否在职
      * true表示在职，false表示离职
      */
+    @Schema(description = "在职状态", example = "true")
     private Boolean isActive;
 
     /**
      * 员工的级别
      * 使用Byte类型，范围是0-12
      */
+    @Schema(description = "员工级别", example = "3", minimum = "0", maximum = "12")
     private Byte level;
 
     /**
